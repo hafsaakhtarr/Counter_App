@@ -1,16 +1,68 @@
-# cw1_counter_app
+# CW1 Counter & Toggle
 
-A new Flutter project.
+A Flutter app that combines a counter with an image toggle, featuring scale-up enhancements and state persistence.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+### Counter with Multi-Step Controls
+- Step selector with +1, +5, and +10 options
+- Counter increments by the selected step size
 
-A few resources to get you started if this is your first Flutter project:
+### Goal Meter
+- Set a target goal via the flag icon in the app bar
+- Progress bar tracks your count toward the goal
+- Celebration dialog appears when the goal is reached
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Image Toggle
+- Cross-fade animation between two images
+- Tap "Toggle Image" to switch
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Dark/Light Theme
+- Toggle between dark and light mode via the app bar icon
+
+### Advanced State Persistence (Graduate Task)
+- Counter value and image state are saved using `SharedPreferences`
+- State restores automatically on app restart
+- Reset button with confirmation dialog clears all saved data
+
+## Setup
+
+1. Add dependency in `pubspec.yaml`:
+   ```yaml
+   dependencies:
+     shared_preferences: ^2.2.2
+   ```
+
+2. Run:
+   ```bash
+   flutter pub get
+   ```
+
+3. Place your images in the `assets/` folder as `image1.png` and `image2.png`.
+
+4. Register assets in `pubspec.yaml`:
+   ```yaml
+   flutter:
+     assets:
+       - assets/sun.png
+       - assets/moon.png
+   ```
+
+5. Run the app:
+   ```bash
+   flutter run
+   ```
+
+## Project Structure
+
+```
+lib/
+  main.dart        
+assets/
+  sun.png       # First toggle image
+  moon.png       # Second toggle image
+```
+
+## Dependencies
+
+- [shared_preferences](https://pub.dev/packages/shared_preferences) — Local key-value storage for state persistence
